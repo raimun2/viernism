@@ -23,8 +23,7 @@ Native Google Calendar settings only allow for Saturday, Sunday, or Monday as th
 On the Strava training log (`strava.com/athletes/<id>/training/log`), the extension reorders the columns so each week reads Friday to Thursday. No settings needed.
 
 ## Installation (Developer Mode)
-1. Clone this repo:  
-   `git clone https://github.com/raimun2/viernism.git`
+1. Download [viernism.zip](https://viernism.raimundos.cl/viernism.zip) and unzip it.
 2. Navigate to `chrome://extensions/` in your browser.
 3. Toggle **Developer mode** on (top right).
 4. Click **Load unpacked** and select the `viernism` folder.
@@ -40,6 +39,8 @@ For whoever maintains this repo.
 - Cloudflare Worker of static assets with Workers Builds, declared in `wrangler.jsonc` (`custom_domain: true`). No build step; deploy command `npx wrangler deploy`.
 - Every push to `main` publishes. Branches are not used to publish.
 - Only `public/` is served. The extension files and everything else in the root are not published (`/manifest.json` gives 404).
+- `public/viernism.zip` is the extension as users download it: a `viernism/` folder with `manifest.json`, `content.js` and `strava.js`. If any of those three changes, rebuild the zip in the same commit, from the repo root:
+  `rm -f public/viernism.zip && mkdir -p /tmp/vz/viernism && cp manifest.json content.js strava.js /tmp/vz/viernism/ && (cd /tmp/vz && zip -rX - viernism) > public/viernism.zip && rm -rf /tmp/vz`
 - `public/viernism_manifesto.mp3` and `public/viernism.png` are copies of the root files, which this README uses. If one changes, update both.
 
 ## License
