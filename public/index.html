@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viernism</title>
+<meta name="description" content="A manifesto and a Chrome extension that start your week on Friday, in Google Calendar and the Strava training log.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Viernism">
+<meta property="og:description" content="A manifesto and a Chrome extension that start your week on Friday, in Google Calendar and the Strava training log.">
+<meta property="og:url" content="https://viernism.raimundos.cl/">
+<meta property="og:image" content="https://viernism.raimundos.cl/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#F4F3F3;--ink:#1D1C1B;--muted:#5E5D59;--line:#D2D0C8;--accent:#B8401F;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#1D1C1B;--ink:#F4F3F3;--muted:#BDBBB3;--line:#3A3A38;--accent:#E8713F}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:40rem;margin:0 auto;padding:40px 16px 32px}
+header{display:flex;align-items:center;gap:14px}
+header svg{width:56px;height:56px;flex:none}
+h1{margin:0;font-size:2.2rem;line-height:1.1;letter-spacing:.01em}
+.lede{margin:4px 0 0;font-weight:600;color:var(--accent)}
+h2{margin:40px 0 8px;font-size:1.25rem}
+h3{margin:20px 0 4px;font-size:1rem}
+p,ol{margin:0 0 12px}
+ol{padding-left:1.4rem}
+li{margin-bottom:4px}
+a{color:var(--accent)}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--line);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+pre{margin:6px 0 4px;padding:8px 10px;background:var(--line);border-radius:3px;overflow-x:auto}
+pre code{padding:0;background:none}
+audio{display:block;width:100%;margin:28px 0 8px}
+.caption{font-size:.875rem;color:var(--muted)}
+figure{margin:20px 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:3px}
+figcaption{margin-top:6px;font-size:.875rem;color:var(--muted)}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><path d="M18 20 L32 46 L46 20" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<div>
+<h1>Viernism</h1>
+<p class="lede">We embrace the Friday.</p>
+</div>
+</header>
+
+<audio controls preload="metadata" src="viernism_manifesto.mp3"></audio>
+<p class="caption">The Viernism Manifesto</p>
+
+<section>
+<p>The standard calendar is industrial-era propaganda. It forces a Monday start to align your spirit with corporate productivity cycles.</p>
+<p>Viernism is a way of life. It is the fundamental belief that your week should start on the best possible day: Friday. Whether you were born on a Friday (the original Viernistas) or you simply choose to reclaim your time, this is for you. We don't care about your "native" calendar privileges.</p>
+<p>Start the week with the right frequency.</p>
+</section>
+
+<section>
+<h2>What the extension does</h2>
+<h3>Google Calendar</h3>
+<p>Native settings only let the week start on Saturday, Sunday or Monday. Friday remains technically marginalised. The extension opens your calendar on a 7 day view that starts on the most recent Friday.</p>
+<p>It needs the custom view set to 7 days: <strong>Settings</strong> &gt; <strong>View options</strong> &gt; <strong>Set custom view</strong> &gt; <strong>7 days</strong>.</p>
+<h3>Strava</h3>
+<p>On your training log, the columns run from Friday to Thursday.</p>
+<figure>
+<img src="viernism.png" width="903" height="887" alt="Google Calendar showing a week that runs from Friday to Thursday">
+<figcaption>Viernism in action.</figcaption>
+</figure>
+</section>
+
+<!-- Install: developer mode. Replace this block if the extension goes to the Chrome Web Store. -->
+<section id="install">
+<h2>Install</h2>
+<ol>
+<li>Clone the repo:<pre><code>git clone https://github.com/raimun2/viernism.git</code></pre></li>
+<li>Go to <code>chrome://extensions</code> in Chrome.</li>
+<li>Turn on <strong>Developer mode</strong> (top right).</li>
+<li>Click <strong>Load unpacked</strong> and select the <code>viernism</code> folder.</li>
+<li>Refresh Google Calendar. Your week now begins on Friday.</li>
+</ol>
+</section>
+<!-- /Install -->
+
+<footer>An artefact of <a href="https://www.raimundos.cl">raimundos.cl</a></footer>
+
+</main>
+</body>
+</html>
