@@ -1,0 +1,6 @@
+{
+  "name": "viernism",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./public" },
+  "routes": [ { "pattern": "viernism.raimundos.cl", "custom_domain": true } ]
+}
