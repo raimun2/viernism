@@ -39,6 +39,9 @@ figure{margin:20px 0 0}
 figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:3px}
 figcaption{margin-top:6px;font-size:.875rem;color:var(--muted)}
 .download{display:inline-block;padding:10px 16px;border-radius:3px;background:var(--accent);color:var(--bg);font-weight:600;text-decoration:none}
+.takehome{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:20px 0 0;font-size:.875rem;color:var(--muted)}
+.takehome button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:3px;background:none;color:var(--ink);font:600 .875rem/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.takehome button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}
 </style>
 </head>
@@ -60,6 +63,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 <p>The standard calendar is industrial-era propaganda. It forces a Monday start to align your spirit with corporate productivity cycles.</p>
 <p>Viernism is a way of life. It is the fundamental belief that your week should start on the best possible day: Friday. Whether you were born on a Friday (the original Viernistas) or you simply choose to reclaim your time, this is for you. We don't care about your "native" calendar privileges.</p>
 <p>Start the week with the right frequency.</p>
+<p class="takehome"><button type="button" id="take-home">Take it home</button><span id="take-home-msg" role="status"></span></p>
 </section>
 
 <section>
@@ -92,5 +96,26 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
 <footer>An artefact of <a href="https://www.raimundos.cl">raimundos.cl</a></footer>
 
 </main>
+<script>
+// Take it home: this week as a piece (/takehome-piece.js) in the hub's sheet, both asked for on the tap.
+(function () {
+  var button = document.getElementById("take-home"), msg = document.getElementById("take-home-msg"), busy = false;
+  function load(src, there) {
+    return there ? Promise.resolve() : new Promise(function (ok, no) {
+      var s = document.createElement("script");
+      s.src = src; s.onload = ok; s.onerror = function () { s.remove(); no(new Error(src)); };
+      document.head.append(s);
+    });
+  }
+  button.addEventListener("click", function () {
+    if (busy) return;
+    busy = true; msg.textContent = "";
+    Promise.all([load("/takehome-piece.js", window.viernismPiece), load("https://www.raimundos.cl/js/takehome.js", window.TakeHome)])
+      .then(function () { window.TakeHome.open(window.viernismPiece(new Date())); })
+      .catch(function (err) { console.warn(err); msg.textContent = "The shop is not answering right now."; })
+      .then(function () { busy = false; });
+  });
+})();
+</script>
 </body>
 </html>
